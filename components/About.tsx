@@ -71,7 +71,7 @@ export default function About() {
             Next.js experiences connected to dependable back-end architecture.
             Every interface is designed to feel effortless because the
             engineering underneath is deliberate.
-            
+
             Then I connect the moving parts with low-overhead, self-hosted n8n
             workflows, custom APIs, and intelligent AI agents, turning repetitive
             operations into reliable systems and eliminating bottlenecks before
@@ -102,7 +102,7 @@ export default function About() {
             />
           </Link>
           <Link
-            href="#solutions"
+            href="#Projects"
             className="text-sm font-medium text-slate-400 transition-colors hover:text-purple-300"
           >
             Explore solutions
