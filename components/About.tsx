@@ -64,12 +64,14 @@ export default function About() {
 
         <div className="max-w-2xl space-y-4 text-sm leading-7 text-slate-400 sm:text-base">
           <p>
+            Hey, I’m Akinwande Ayomide Daniel, a Computer Science student, full-stack builder, and automation tinkerer. What started as late-night curiosity wiring together APIs and self-hosted workflows turned into New Raven, my personal playground for building sleek web apps and smart automations that actually solve everyday headaches. When I’m not deep in code, mapping out system logic, or obsessing over clean UI, you’ll probably find me exploring the latest in AI and automation tech. I’m all about turning ideas into reality, one line of code at a time.
+          </p>
+          <p>
             I build systems from the inside out: fast, thoughtful React and
             Next.js experiences connected to dependable back-end architecture.
             Every interface is designed to feel effortless because the
             engineering underneath is deliberate.
-          </p>
-          <p>
+            
             Then I connect the moving parts with low-overhead, self-hosted n8n
             workflows, custom APIs, and intelligent AI agents, turning repetitive
             operations into reliable systems and eliminating bottlenecks before
