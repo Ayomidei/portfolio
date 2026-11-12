@@ -1,140 +1,238 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
+
+type CategoryType = 'All' | 'Website Development' | 'Web Apps' | 'Automation Works';
 
 interface Project {
   id: string;
   title: string;
-  category: string;
-  description: string;
-  problem: string;
-  solution: string;
-  tags: string[];
-  githubUrl?: string;
+  category: Exclude<CategoryType, 'All'>;
+  badge: string;
+  summary: string;
+  pipeline: string[];
+  techStack: string[];
   liveUrl?: string;
+  githubUrl?: string;
 }
 
-const projects: Project[] = [
+const projectsData: Project[] = [
+  // --- WEBSITE DEVELOPMENT ---
   {
-    id: 'school-web-automation',
-    title: 'School Web & Automated Admission Pipeline',
-    category: 'Web Dev & Webhook Automation',
-    description: 'A multi-page responsive web application integrated with backend webhooks for automated admissions, form processing, and operational reporting.',
-    problem: 'Admissions inquiries and parent applications were processed manually, causing slow response times and data entry bottlenecks.',
-    solution: 'Designed a fast, modern school portal with custom web hooks (n8n/Formspree) that automatically parses prospective student details, routes records to Google Sheets/Airtable, and triggers email notifications.',
-    tags: ['HTML5/CSS3', 'Tailwind CSS', 'JavaScript', 'n8n', 'Formspree'],
-    githubUrl: '#',
-    liveUrl: '#',
+    id: 'christ-city-school',
+    title: 'Christ City Model Schools Portal',
+    category: 'Website Development',
+    badge: 'Institutional Web Platform',
+    summary: 'Multi-page responsive academic institution website featuring modern UI, interactive student registration, and automated newsletter tracking.',
+    pipeline: ['Responsive Frontend', 'Formspree Cloud Endpoint', 'Parent Inquiry Routing', 'Instant Confirmation'],
+    techStack: ['HTML5/CSS3', 'JavaScript', 'Formspree', 'Responsive UI'],
+    liveUrl: 'https://christcitymodelschools.netlify.app', // <-- Replace with your live link
   },
   {
-    id: 'rental-risk-pricing-engine',
-    title: 'Short-Term Rental Dynamic Pricing & Risk Screening Engine',
-    category: 'AI & Backend Automation',
-    description: 'An AI-powered risk evaluation and dynamic pricing backend engine built for multi-property short-term rental operators.',
-    problem: 'Manual guest screening and static room pricing led to revenue loss and high risk of unverified property bookings.',
-    solution: 'Built an automated pipeline utilizing Airtable for structured relational data, n8n orchestration workflows for multi-step AI guest-risk evaluation, and Telegram bot triggers for instant operational alerts.',
-    tags: ['n8n Engine', 'Airtable DB', 'REST APIs', 'Telegram Bot', 'AI Prompting'],
+    id: 'custom-business-site',
+    title: 'High-Converting Brand & Agency Web Presence',
+    category: 'Website Development',
+    badge: 'Custom Frontend',
+    summary: 'Fast, SEO-ready marketing website built with smooth animations, dark-mode glassmorphism, and mobile-first architecture.',
+    pipeline: ['Next.js App Router', 'Tailwind Styling', 'Interactive UI Components', 'Edge Deployment'],
+    techStack: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript'],
+    liveUrl: 'https://your-second-website-link.com', // <-- Replace with your live link
+  },
+
+  // --- WEB APPS ---
+  {
+    id: 'multi-tenant-ledger',
+    title: 'Multi-Tenant Utility & Ledger Web App',
+    category: 'Web Apps',
+    badge: 'Full-Stack Application',
+    summary: 'Full-stack billing and asset distribution web application tracking shared utility expenses, tenant balances, and automated ledger calculations.',
+    pipeline: ['React Dashboard UI', 'Node.js / Express API', 'MongoDB Atlas Sync', 'Automated Split Logic'],
+    techStack: ['Node.js', 'Express', 'MongoDB Atlas', 'React'],
+    liveUrl: 'https://your-webapp-link.com', // <-- Replace with your live link
     githubUrl: '#',
-    liveUrl: '#',
+  },
+
+  // --- AUTOMATION WORKS ---
+  {
+    id: 'raven-edu',
+    title: 'RavenEdu Admission Automation',
+    category: 'Automation Works',
+    badge: 'Web & Webhook Pipeline',
+    summary: 'Eliminated manual parent inquiries by connecting frontend application portals directly to automated record routing systems.',
+    pipeline: ['Web Form Input', 'Secure Webhook', 'Data Normalization', 'Database & Alerts'],
+    techStack: ['React', 'Tailwind', 'n8n', 'Formspree'],
   },
   {
-    id: 'agency-timesheet-invoicing',
-    title: 'Automated Agency Timesheet & Invoice Generator',
-    category: 'AI & Data Integration',
-    description: 'An automated reporting and invoice generation platform that turns raw operational hours into verified client invoices.',
-    problem: 'Manual tracking of weekly work logs and cross-referencing timesheets was consuming hours of administrative overhead every month.',
-    solution: 'Engineered an end-to-end workflow in Make.com/n8n connecting task tracking databases directly to OpenAI APIs for automatic summary generation and PDF invoice creation.',
-    tags: ['Make.com', 'n8n', 'OpenAI API', 'Airtable', 'Webhooks'],
-    githubUrl: '#',
-    liveUrl: '#',
+    id: 'raven-stay',
+    title: 'RavenStay AI Risk & Pricing Engine',
+    category: 'Automation Works',
+    badge: 'AI & Backend Orchestration',
+    summary: 'Autonomous property booking evaluation system that scores guest risk profiles and adjusts rental pricing matrices dynamically.',
+    pipeline: ['Booking Request', 'Airtable Lookup', 'Gemini / OpenAI Scoring', 'Telegram Dispatch'],
+    techStack: ['n8n Engine', 'Airtable', 'Gemini AI', 'Telegram Bot'],
+  },
+  {
+    id: 'raven-ops',
+    title: 'RavenOps Invoicing & Timesheet Hub',
+    category: 'Automation Works',
+    badge: 'Process Automation',
+    summary: 'Converts raw agency work logs and task timelines into verified, audit-ready client invoices without manual spreadsheet crunching.',
+    pipeline: ['Task Tracker Sync', 'AI Hour Summarizer', 'Contract Verification', 'PDF Generator'],
+    techStack: ['Make.com / n8n', 'OpenAI API', 'Airtable', 'REST APIs'],
   },
 ];
 
-export default function Projects() {
+const categories: CategoryType[] = [
+  'All',
+  'Website Development',
+  'Web Apps',
+  'Automation Works',
+];
+
+export default function Solutions() {
+  const [activeCategory, setActiveCategory] = useState<CategoryType>('All');
+
+  const filteredProjects =
+    activeCategory === 'All'
+      ? projectsData
+      : projectsData.filter((project) => project.category === activeCategory);
+
   return (
-    <section id="projects" className="py-24 bg-slate-950 text-slate-100 px-6 relative border-t border-slate-900">
-      <div className="max-w-6xl mx-auto">
-        
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
-            Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">Projects & Systems</span>
+    <section id="solutions" className="w-full scroll-mt-28 space-y-10">
+      {/* Section Header */}
+      <div className="w-full space-y-4 border-b border-purple-500/10 pb-8">
+        <span className="inline-block text-xs font-bold uppercase tracking-widest text-purple-400 bg-purple-950/50 px-3.5 py-1 rounded-full border border-purple-500/30">
+          Portfolio &amp; Engineered Systems
+        </span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            Websites, Web Apps &amp; <br />
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-fuchsia-300 to-indigo-300">
+              Automation Pipelines
+            </span>
           </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            A selection of web applications and automated AI engines built to solve real-world operational challenges.
+          <p className="text-slate-400 text-sm max-w-md leading-relaxed">
+            Explore live client websites, full-stack applications, and autonomous AI workflows built to scale business operations.
           </p>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className="bg-slate-900/60 border border-slate-800 hover:border-slate-700 rounded-xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg"
-            >
-              <div>
-                {/* Category Badge */}
-                <div className="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2">
-                  {project.category}
-                </div>
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-2.5 pt-4">
+          {categories.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                onClick={() => setActiveCategory(category)}
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(168,85,247,0.4)] border border-purple-400/50'
+                    : 'bg-[#140C29]/80 text-slate-300 border border-purple-500/20 hover:border-purple-400/40 hover:text-white'
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-                {/* Title */}
-                <h3 className="text-xl font-bold text-slate-100 mb-3">
-                  {project.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-slate-400 text-sm mb-4 leading-relaxed">
-                  {project.description}
-                </p>
-
-                {/* Problem / Solution Highlights */}
-                <div className="space-y-3 my-4 p-3.5 bg-slate-950/80 rounded-lg border border-slate-800/80 text-xs">
-                  <div>
-                    <span className="font-semibold text-rose-400">Challenge: </span>
-                    <span className="text-slate-300">{project.problem}</span>
-                  </div>
-                  <div>
-                    <span className="font-semibold text-emerald-400">Solution: </span>
-                    <span className="text-slate-300">{project.solution}</span>
-                  </div>
-                </div>
+      {/* Projects Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
+        {filteredProjects.map((item) => (
+          <div
+            key={item.id}
+            className="rounded-3xl bg-[#140C29]/80 backdrop-blur-md border border-purple-500/20 p-7 flex flex-col justify-between group hover:border-purple-400/50 hover:shadow-[0_15px_30px_rgba(168,85,247,0.15)] transition-all duration-300 hover:-translate-y-1"
+          >
+            <div className="space-y-5">
+              {/* Category & Badge */}
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10px] font-mono font-semibold tracking-wider uppercase px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
+                  {item.category}
+                </span>
+                <span className="text-[11px] font-mono text-slate-400">
+                  {item.badge}
+                </span>
               </div>
 
-              {/* Tags & Action Links */}
+              {/* Title & Summary */}
               <div>
-                <div className="flex flex-wrap gap-2 my-4">
-                  {project.tags.map((tag, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 text-[11px] font-medium rounded-md bg-slate-800 text-slate-300 border border-slate-700/50"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-purple-300 transition">
+                  {item.title}
+                </h3>
+                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                  {item.summary}
+                </p>
+              </div>
 
-                <div className="flex items-center gap-4 pt-3 border-t border-slate-800 text-sm font-medium">
-                  {project.liveUrl && (
-                    <Link
-                      href={project.liveUrl}
-                      className="text-blue-400 hover:text-blue-300 transition-colors flex items-center gap-1"
-                    >
-                      Live Demo &rarr;
-                    </Link>
-                  )}
-                  {project.githubUrl && (
-                    <Link
-                      href={project.githubUrl}
-                      className="text-slate-400 hover:text-slate-200 transition-colors"
-                    >
-                      Code / Spec
-                    </Link>
-                  )}
+              {/* Visual Data Flow / Architecture Box */}
+              <div className="p-4 rounded-2xl bg-[#0e0720] border border-purple-500/20 space-y-2">
+                <div className="text-[10px] font-mono text-purple-400 tracking-wider uppercase mb-1">
+                  {item.category === 'Automation Works' ? 'System Data Flow:' : 'Architecture Stack:'}
+                </div>
+                <div className="flex flex-col space-y-1.5 font-mono text-[11px] text-slate-300">
+                  {item.pipeline.map((step, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <span className="text-purple-500">↳</span>
+                      <span className="bg-purple-950/60 px-2 py-0.5 rounded border border-purple-500/10 w-full">
+                        {step}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
-          ))}
-        </div>
 
+            {/* Tech Stack & Action Links */}
+            <div className="pt-6 mt-6 border-t border-purple-500/15 space-y-4">
+              <div className="flex flex-wrap gap-1.5">
+                {item.techStack.map((tech, idx) => (
+                  <span
+                    key={idx}
+                    className="text-[10px] font-mono px-2.5 py-1 rounded-md bg-purple-950/40 text-purple-200 border border-purple-500/20"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              {/* Conditional Action Links: Visit Live Site vs Request Breakdown */}
+              <div className="flex items-center justify-between pt-1">
+                {item.liveUrl && item.liveUrl !== '#' ? (
+                  <a
+                    href={item.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition"
+                  >
+                    <span>Visit Live Website</span>
+                    <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" />
+                  </a>
+                ) : (
+                  <Link
+                    href="#contact"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-purple-400 hover:text-purple-300 transition"
+                  >
+                    <span>Request Architecture Breakdown</span>
+                    <i className="fa-solid fa-arrow-right text-[10px]" />
+                  </Link>
+                )}
+
+                {item.githubUrl && item.githubUrl !== '#' && (
+                  <a
+                    href={item.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-mono text-slate-400 hover:text-white transition"
+                  >
+                    <i className="fa-brands fa-github mr-1" /> Source
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

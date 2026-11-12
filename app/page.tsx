@@ -1,9 +1,10 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import Solutions from '@/components/Solutions';
+import About from '@/components/About';
 import Techstack from '@/components/Techstack';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import Projects from '@/components/Projects';
 
 export default function Home() {
   return (
@@ -18,7 +19,8 @@ export default function Home() {
       {/* Main Content Container with full width and centered constraints */}
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6 pb-20 space-y-32 pt-10">
         <Hero />
-        <Solutions />
+        <About />
+        <Projects />
         <Techstack />
         <Contact />
         <Footer />

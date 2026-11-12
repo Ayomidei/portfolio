@@ -14,6 +14,7 @@ const techCategories: TechCategory[] = [
       { name: 'React.js & Next.js (App Router)', level: 92, highlight: 'Core Stack' },
       { name: 'Tailwind CSS & Modern UI', level: 95, highlight: 'Pixel-Perfect' },
       { name: 'TypeScript & JavaScript (ES6+)', level: 88 },
+      {name: 'Python', level: 65},
       { name: 'HTML5 / CSS3 & Responsive Design', level: 95 },
     ],
   },

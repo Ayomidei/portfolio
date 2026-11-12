@@ -33,27 +33,27 @@ export default function Hero() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
-          <span>New Raven Technologies // Studio Active</span>
+          <span>New Raven Tech</span>
         </div>
 
         {/* Dynamic Headline */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
+        <h1 className="text-4xl sm:text-6xl animate-pulse-1 lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
           Automating the <br />
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-fuchsia-300 to-indigo-300 animate-pulse">
-            Future of Business
+          <span className="bg-clip-text  from-purple-400 via-fuchsia-300 to-indigo-300 ">
+            Future of Businesses
           </span>
         </h1>
 
         {/* Value Prop */}
         <p className="text-slate-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
-          We architect high-performance React web applications, intelligent AI agents, and robust <span className="text-purple-300 font-mono">n8n</span> workflows that completely eliminate manual bottlenecks.
+          I architect high-performance React web applications, intelligent AI agents, and robust <span className="text-purple-300 font-mono">n8n</span> workflows that completely eliminate manual bottlenecks.
         </p>
 
         {/* Action Buttons with Glow */}
         <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
           <Link
             href="#solutions"
-            className="group px-8 py-4 rounded-full bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-sm font-semibold shadow-[0_0_30px_rgba(168,85,247,0.4)] hover:shadow-[0_0_40px_rgba(168,85,247,0.7)] transition-all duration-300 hover:scale-105"
+            className="group px-8 py-4 rounded-full border border-purple-500/30 bg-white hover:from-purple-500 hover:to-indigo-500 text-purple-900 text-sm font-semibold  transition-all duration-300 hover:scale-105"
           >
             Explore Systems <i className="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform" />
           </Link>

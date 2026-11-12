@@ -124,6 +124,7 @@ export default function Contact() {
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                     className="w-full px-4 py-3 rounded-2xl bg-[#110724]/90 border border-purple-500/30 focus:border-purple-400 focus:outline-none text-sm text-white transition cursor-pointer"
                   >
+                    <option value="$0 - $1k">$0 - $500</option>
                     <option value="$500 - $1k">$500 - $1,000</option>
                     <option value="$1k - $5k">$1,000 - $5,000</option>
                     <option value="$5k - $10k">$5,000 - $10,000</option>
