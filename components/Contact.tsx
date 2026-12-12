@@ -6,7 +6,7 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    projectType: 'Web App & Frontend',
+    projectType: 'Full-Stack Web App',
     budget: '$1,000 - $5,000',
     message: '',
   });
@@ -36,7 +36,7 @@ export default function Contact() {
       if (!response.ok) throw new Error(error);
 
       setStatus('success');
-      setFormData({ name: '', email: '', projectType: 'Web App & Frontend', budget: '$1,000 - $5,000', message: '' });
+      setFormData({ name: '', email: '', projectType: 'Full-Stack Web App', budget: '$1,000 - $5,000', message: '' });
     } catch (error) {
       setStatus('error');
       setErrorMessage(error instanceof Error ? error.message : 'We could not send your enquiry. Please try again.');
