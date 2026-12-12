@@ -1,4 +1,4 @@
-import { createSign } from 'node:crypto';
+import { createSign, randomUUID } from 'node:crypto';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const GOOGLE_TOKEN_ENDPOINT = 'https://oauth2.googleapis.com/token';
@@ -6,9 +6,9 @@ const GOOGLE_SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets';
 const MAX_BODY_BYTES = 10_000;
 
 const projectTypes = [
-  'Web App & Frontend',
-  'AI & n8n Automation',
-  'End-to-End System',
+  'Full-Stack Web App',
+  'AI Agent & n8n Workflow Automation',
+  'Custom End-to-End System',
 ] as const;
 
 const budgets = [
@@ -17,6 +17,7 @@ const budgets = [
   '$1,000 - $5,000',
   '$5,000 - $10,000',
   '$10,000+',
+  'Not Sure Yet',
 ] as const;
 
 type ContactEnquiry = {
@@ -136,8 +137,8 @@ async function getGoogleAccessToken(): Promise<string> {
 
 async function appendToGoogleSheet(enquiry: ContactEnquiry): Promise<void> {
   const spreadsheetId = requiredEnv('GOOGLE_SHEET_ID');
-  const sheetName = process.env.GOOGLE_SHEET_NAME?.trim() || 'Enquiries';
-  const range = `'${sheetName.replace(/'/g, "''")}'!A:F`;
+  const sheetName = process.env.GOOGLE_SHEET_NAME?.trim() || 'Leads';
+  const range = `'${sheetName.replace(/'/g, "''")}'!A:G`;
   const accessToken = await getGoogleAccessToken();
   const url = new URL(
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}:append`,
@@ -152,7 +153,15 @@ async function appendToGoogleSheet(enquiry: ContactEnquiry): Promise<void> {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      values: [[new Date().toISOString(), enquiry.name, enquiry.email, enquiry.projectType, enquiry.budget, enquiry.message]],
+      values: [[
+        randomUUID(),
+        new Date().toISOString(),
+        enquiry.name,
+        enquiry.email,
+        enquiry.projectType,
+        enquiry.budget,
+        enquiry.message,
+      ]],
     }),
     signal: AbortSignal.timeout(10_000),
   });

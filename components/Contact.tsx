@@ -123,9 +123,9 @@ export default function Contact() {
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                     className="w-full px-4 py-3 rounded-2xl bg-[#110724]/90 border border-purple-500/30 focus:border-purple-400 focus:outline-none text-sm text-white transition cursor-pointer"
                   >
-                    <option value="Web App & Frontend">Full-Stack Web App (React / Next.js)</option>
-                    <option value="AI & n8n Automation">AI Agent & n8n Workflow Automation</option>
-                    <option value="End-to-End System">Custom End-to-End System</option>
+                    <option value="Full-Stack Web App">Full-Stack Web App</option>
+                    <option value="AI Agent & n8n Workflow Automation">AI Agent & n8n Workflow Automation</option>
+                    <option value="Custom End-to-End System">Custom End-to-End System</option>
                   </select>
                 </div>
                 <div className="space-y-1.5">
