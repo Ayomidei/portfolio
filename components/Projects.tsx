@@ -27,7 +27,18 @@ const projectsData: Project[] = [
     summary: 'Multi-page responsive academic institution website featuring modern UI, interactive student registration, and automated newsletter tracking.',
     pipeline: ['Responsive Frontend', 'Formspree Cloud Endpoint', 'Parent Inquiry Routing', 'Instant Confirmation'],
     techStack: ['HTML5/CSS3', 'JavaScript', 'Formspree', 'Responsive UI'],
-    liveUrl: 'https://christcitymodelschools.netlify.app', // <-- Replace with your live link
+    liveUrl: 'https://christcitymodelschools.netlify.app',
+  },
+
+  {
+    id: 'restaurant-website',
+    title: 'Modern Restaurant Website',
+    category: 'Website Development',
+    badge: 'Custom Frontend',
+    summary: 'A responsive restaurant website with an elegant design, online ordering integration, and seamless user experience.',
+    pipeline: ['Responsive Design', 'Online Ordering System', 'Payment Gateway Integration', 'Admin Dashboard'],
+    techStack: ['HTML5/CSS3', 'JavaScript', 'Stripe API', 'React'],
+    liveUrl: 'https://emberandpalm.netlify.app',
   },
   {
     id: 'custom-business-site',
@@ -37,7 +48,6 @@ const projectsData: Project[] = [
     summary: 'Fast, SEO-ready marketing website built with smooth animations, dark-mode glassmorphism, and mobile-first architecture.',
     pipeline: ['Next.js App Router', 'Tailwind Styling', 'Interactive UI Components', 'Edge Deployment'],
     techStack: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript'],
-    liveUrl: 'https://your-second-website-link.com', // <-- Replace with your live link
   },
 
   // --- WEB APPS ---
@@ -49,14 +59,12 @@ const projectsData: Project[] = [
     summary: 'Full-stack billing and asset distribution web application tracking shared utility expenses, tenant balances, and automated ledger calculations.',
     pipeline: ['React Dashboard UI', 'Node.js / Express API', 'MongoDB Atlas Sync', 'Automated Split Logic'],
     techStack: ['Node.js', 'Express', 'MongoDB Atlas', 'React'],
-    liveUrl: 'https://your-webapp-link.com', // <-- Replace with your live link
-    githubUrl: '#',
   },
 
   // --- AUTOMATION WORKS ---
   {
     id: 'raven-edu',
-    title: 'RavenEdu Admission Automation',
+    title: 'Admission Automation',
     category: 'Automation Works',
     badge: 'Web & Webhook Pipeline',
     summary: 'Eliminated manual parent inquiries by connecting frontend application portals directly to automated record routing systems.',
@@ -65,7 +73,7 @@ const projectsData: Project[] = [
   },
   {
     id: 'raven-stay',
-    title: 'RavenStay AI Risk & Pricing Engine',
+    title: 'AI Risk & Pricing Engine',
     category: 'Automation Works',
     badge: 'AI & Backend Orchestration',
     summary: 'Autonomous property booking evaluation system that scores guest risk profiles and adjusts rental pricing matrices dynamically.',
@@ -74,7 +82,7 @@ const projectsData: Project[] = [
   },
   {
     id: 'raven-ops',
-    title: 'RavenOps Invoicing & Timesheet Hub',
+    title: 'Invoicing & Timesheet Hub',
     category: 'Automation Works',
     badge: 'Process Automation',
     summary: 'Converts raw agency work logs and task timelines into verified, audit-ready client invoices without manual spreadsheet crunching.',

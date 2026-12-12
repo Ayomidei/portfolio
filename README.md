@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Contact form setup
+
+The contact form sends a confirmation email to the sender, a new-enquiry notification to you, and appends the submission to a Google Sheet. Configure these server-only variables in `.env.local` (see `.env.example`) and in your deployment environment:
+
+- `RESEND_API_KEY`: API key from [Resend](https://resend.com/).
+- `CONTACT_FROM_EMAIL`: sender address on a domain verified with Resend.
+- `CONTACT_NOTIFICATION_EMAIL`: address where you want to receive enquiry notifications.
+- `GOOGLE_SERVICE_ACCOUNT_EMAIL` and `GOOGLE_PRIVATE_KEY`: service account credentials. Store the private key with newlines as `\n`.
+- `GOOGLE_SHEET_ID`: ID from the Google Sheet URL.
+- `GOOGLE_SHEET_NAME`: tab name for submissions (defaults to `Enquiries`).
+
+Enable the Google Sheets API for the service account's Google Cloud project, share the target sheet with the service account email as an editor, and create a tab with columns for timestamp, name, email, project type, budget, and message. Keep `.env.local` and all credentials out of source control.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

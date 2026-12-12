@@ -7,35 +7,39 @@ export default function Contact() {
     name: '',
     email: '',
     projectType: 'Web App & Frontend',
-    budget: '$1k - $5k',
+    budget: '$1,000 - $5,000',
     message: '',
   });
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('submitting');
+    setErrorMessage('');
 
     try {
-      // Replace this URL with your active n8n webhook production URL (e.g., https://n8n.newraventech.com/webhook/...)
-      const webhookUrl = 'https://your-n8n-instance.com/webhook/newraven-contact';
-
-      // Simulating webhook dispatch or actual fetch:
-      // const response = await fetch(webhookUrl, {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(formData),
-      // });
-
-      // Simulated network delay for smooth UX feedback
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const result: unknown = await response.json();
+      const error =
+        typeof result === 'object' &&
+        result !== null &&
+        'error' in result &&
+        typeof result.error === 'string'
+          ? result.error
+          : 'We could not send your enquiry. Please try again.';
+      if (!response.ok) throw new Error(error);
 
       setStatus('success');
-      setFormData({ name: '', email: '', projectType: 'Web App & Frontend', budget: '$1k - $5k', message: '' });
-    } catch (err) {
-      console.error(err);
+      setFormData({ name: '', email: '', projectType: 'Web App & Frontend', budget: '$1,000 - $5,000', message: '' });
+    } catch (error) {
       setStatus('error');
+      setErrorMessage(error instanceof Error ? error.message : 'We could not send your enquiry. Please try again.');
     }
   };
 
@@ -60,7 +64,7 @@ export default function Contact() {
           </h2>
           
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Whether you need a high-performance React application or a fully automated n8n and AI pipeline, drop your specs below to trigger our intake queue.
+            Whether you need a high-performance React application or an automated workflow, send your project details below.
           </p>
 
           {status === 'success' ? (
@@ -68,7 +72,7 @@ export default function Contact() {
               <i className="fa-solid fa-circle-check text-2xl mb-1" />
               <h3 className="font-bold text-lg text-white">Transmission Successful</h3>
               <p className="text-xs text-slate-300">
-                Your specifications have been routed through our webhook pipeline. We will review your scope and get back to you shortly.
+                A confirmation email is on its way. I will review your project details and get back to you soon.
               </p>
               <button
                 onClick={() => setStatus('idle')}
@@ -79,11 +83,17 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="pt-4 space-y-4 text-left">
+              {status === 'error' && (
+                <p role="alert" className="rounded-xl border border-red-500/30 bg-red-950/40 p-3 text-sm text-red-200">
+                  {errorMessage}
+                </p>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-mono text-purple-300">Your Name</label>
                   <input
                     type="text"
+                    maxLength={100}
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -95,6 +105,7 @@ export default function Contact() {
                   <label className="text-xs font-mono text-purple-300">Email Address</label>
                   <input
                     type="email"
+                    maxLength={254}
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -124,11 +135,12 @@ export default function Contact() {
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                     className="w-full px-4 py-3 rounded-2xl bg-[#110724]/90 border border-purple-500/30 focus:border-purple-400 focus:outline-none text-sm text-white transition cursor-pointer"
                   >
-                    <option value="$0 - $1k">$0 - $500</option>
-                    <option value="$500 - $1k">$500 - $1,000</option>
-                    <option value="$1k - $5k">$1,000 - $5,000</option>
-                    <option value="$5k - $10k">$5,000 - $10,000</option>
-                    <option value="$10k+">$10,000+</option>
+                    <option value="$0 - $500">$0 - $500</option>
+                    <option value="$500 - $1,000">$500 - $1,000</option>
+                    <option value="$1,000 - $5,000">$1,000 - $5,000</option>
+                    <option value="$5,000 - $10,000">$5,000 - $10,000</option>
+                    <option value="$10,000+">$10,000+</option>
+                    <option value="Not Sure Yet">Not Sure Yet</option>
                   </select>
                 </div>
               </div>
@@ -137,6 +149,7 @@ export default function Contact() {
                 <label className="text-xs font-mono text-purple-300">Project Specifications / Requirements</label>
                 <textarea
                   rows={4}
+                  maxLength={5000}
                   required
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
