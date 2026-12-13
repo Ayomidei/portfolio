@@ -17,7 +17,7 @@ export default function Footer() {
           <i className="fa-brands fa-github text-base" aria-hidden="true" />
         </Link>
         <Link
-          href="https://www.linkedin.com/company/newraven-tech/"
+          href="https://www.linkedin.com/in/ayomide-akinwande-187b6925a?utm_source=share_via&utm_content=profile&utm_medium=member_android"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
