@@ -226,7 +226,7 @@ async function processEnquiry(enquiry: ContactEnquiry): Promise<void> {
       undefined,
       `<div style="background-color: #09090b; color: #f4f4f5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 40px 20px;">
   <div style="max-width: 560px; margin: 0 auto; background-color: #121215; border: 1px solid #27272a; border-radius: 12px; padding: 32px;">
-
+    
     <div style="font-size: 12px; font-family: monospace; letter-spacing: 0.08em; color: #38bdf8; text-transform: uppercase; margin-bottom: 16px;">
       ● INTAKE_QUEUE // SCOPE_LOGGED
     </div>
