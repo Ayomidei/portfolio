@@ -49,6 +49,19 @@ function isOption<const Options extends readonly string[]>(
   return options.some((option) => option === value);
 }
 
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;',
+    };
+    return entities[character];
+  });
+}
+
 function validateEnquiry(value: unknown): ContactEnquiry | null {
   if (!isRecord(value)) return null;
 
@@ -176,6 +189,7 @@ async function sendEmail(
   subject: string,
   text: string,
   replyTo?: string,
+  html?: string,
 ): Promise<void> {
   const response = await fetch(RESEND_ENDPOINT, {
     method: 'POST',
@@ -188,6 +202,7 @@ async function sendEmail(
       to: [to],
       subject,
       text,
+      ...(html ? { html } : {}),
       ...(replyTo ? { reply_to: replyTo } : {}),
     }),
     signal: AbortSignal.timeout(10_000),
@@ -206,8 +221,43 @@ async function processEnquiry(enquiry: ContactEnquiry): Promise<void> {
     appendToGoogleSheet(enquiry),
     sendEmail(
       enquiry.email,
-      'We received your project enquiry',
-      `Hi ${enquiry.name},\n\nThanks for getting in touch. Your project enquiry has been received, and I will review it and get back to you soon.\n\nBest,\nNew Raven Technologies`,
+      'Project Scope Received — New Raven Technologies',
+      `Hi ${enquiry.name},\n\nThanks for getting in touch. Your project enquiry has been received, and I will review it and get back to you soon.\n\nBest,\nAkinwande Daniel\nNew Raven Technologies`,
+      undefined,
+      `<div style="background-color: #09090b; color: #f4f4f5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 40px 20px;">
+  <div style="max-width: 560px; margin: 0 auto; background-color: #121215; border: 1px solid #27272a; border-radius: 12px; padding: 32px;">
+    
+    <div style="font-size: 12px; font-family: monospace; letter-spacing: 0.08em; color: #38bdf8; text-transform: uppercase; margin-bottom: 16px;">
+      ● INTAKE_QUEUE // SCOPE_LOGGED
+    </div>
+
+    <h1 style="font-size: 22px; font-weight: 600; color: #ffffff; margin: 0 0 16px 0;">
+      We’ve received your project specs, ${escapeHtml(enquiry.name)}.
+    </h1>
+
+    <p style="font-size: 15px; line-height: 1.6; color: #a1a1aa; margin: 0 0 16px 0;">
+      Thanks for reaching out to <strong style="color: #e4e4e7;">New Raven Technologies</strong>. Your submission is in our intake queue, and I am currently reviewing your requirements and technical scope.
+    </p>
+
+    <p style="font-size: 15px; line-height: 1.6; color: #a1a1aa; margin: 0 0 24px 0;">
+      I’ll get back to you soon with initial thoughts and next steps. If you have any additional documentation, links, or context to share before then, simply reply to this email.
+    </p>
+
+    <div style="border-top: 1px solid #27272a; padding-top: 20px; margin-top: 24px;">
+      <p style="font-size: 14px; font-weight: 600; color: #ffffff; margin: 0;">
+        Akinwande Daniel
+      </p>
+      <p style="font-size: 13px; color: #71717a; margin: 4px 0 12px 0;">
+        Founder & Lead Systems Architect — New Raven Technologies
+      </p>
+      <a href="https://newraventech.com" style="font-size: 13px; color: #38bdf8; text-decoration: none;">
+        newraventech.com →
+      </a>
+    </div>
+
+  </div>
+</div>
+`,
     ),
     sendEmail(
       notificationEmail,
