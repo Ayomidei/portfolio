@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const liveLogs = [
   { status: 'SUCCESS', text: 'n8n Webhook received from RavenEdu portal.', time: 'Just now' },
@@ -23,18 +24,18 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative min-h-[90vh] pt-32 pb-16 flex flex-col lg:flex-row items-center justify-between gap-12">
-      
+      <Image
+        src="/NRlogo.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden="true"
+        className="pointer-events-none select-none object-contain opacity-[0.06] mt-[-10rem] lg:mt-0 lg:ml-[-10rem] z-0"
+      />
+
       {/* Left Column: Brand Impact & Action */}
       <div className="flex-1 space-y-6 text-center lg:text-left z-10">
-        
-        {/* Live Status Badge */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/30 text-purple-300 text-xs font-mono tracking-wider shadow-inner">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
-          <span>New Raven Tech</span>
-        </div>
 
         {/* Dynamic Headline */}
         <h1 className="text-4xl sm:text-6xl animate-pulse-1 lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">

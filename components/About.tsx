@@ -38,18 +38,13 @@ export default function About() {
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
           </span>
           <span className="text-xs font-medium text-slate-100 sm:text-sm">
-            Founder &amp; Lead Systems Architect
+            Systems Architect
           </span>
         </div>
       </div>
 
       <div className="space-y-7 lg:col-span-7">
         <div className="space-y-4">
-          <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-purple-300 sm:text-xs">
-            <span className="h-px w-7 bg-gradient-to-r from-purple-400 to-fuchsia-400" />
-            The Architect Behind the Studio
-          </span>
-
           <div className="space-y-3">
             <h2 className="text-xl font-bold leading-tight tracking-tight text-white sm:text-5xl xl:text-6xl">
               Akinwande Ayomide{' '}

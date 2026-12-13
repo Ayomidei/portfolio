@@ -3,19 +3,47 @@ import Link from 'next/link';
 export default function Footer() {
   return (
     <footer className="relative z-10 w-full border-t border-purple-500/20 bg-[#0E0720]/80 backdrop-blur-lg py-8 text-xs text-slate-400 mt-20">
-      <div className="max-w-6xl mx-auto px-6 flex flex-row items-start justify-start gap-2 mb-4">
-        <Link href="https://github.com/ayomidei" target="_blank" rel="noopener noreferrer">
-          GitHub
+      <nav
+        aria-label="Social media"
+        className="max-w-6xl mx-auto px-6 flex items-center justify-center md:justify-start gap-3 mb-4"
+      >
+        <Link
+          href="https://github.com/ayomidei"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-500/20 bg-purple-950/30 text-slate-400 transition hover:border-purple-400/50 hover:bg-purple-500/10 hover:text-purple-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400"
+        >
+          <i className="fa-brands fa-github text-base" aria-hidden="true" />
         </Link>
-        <span className="mx-2">|</span>
-        <Link href="https://www.linkedin.com/company/newraven-tech/" target="_blank" rel="noopener noreferrer">
-          LinkedIn
+        <Link
+          href="https://www.linkedin.com/company/newraven-tech/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-500/20 bg-purple-950/30 text-slate-400 transition hover:border-purple-400/50 hover:bg-purple-500/10 hover:text-purple-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400"
+        >
+          <i className="fa-brands fa-linkedin-in text-base" aria-hidden="true" />
         </Link>
-        <span className="mx-2">|</span>
-        <Link href="https://www.instagram.com/newraventech_/" target="_blank" rel="noopener noreferrer">
-          Instagram
+        <Link
+          href="https://www.instagram.com/newraventech_/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-500/20 bg-purple-950/30 text-slate-400 transition hover:border-purple-400/50 hover:bg-purple-500/10 hover:text-purple-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400"
+        >
+          <i className="fa-brands fa-instagram text-base" aria-hidden="true" />
         </Link>
-      </div>
+        <Link
+          href="https://wa.me/09153899050"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-500/20 bg-purple-950/30 text-slate-400 transition hover:border-purple-400/50 hover:bg-purple-500/10 hover:text-purple-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400"
+        >
+          <i className="fa-brands fa-whatsapp text-base" aria-hidden="true" />
+        </Link>
+      </nav>
       <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         
         {/* Brand Logo & Tag */}

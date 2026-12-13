@@ -65,11 +65,16 @@ export default function TechStack() {
       </div>
 
       {/* 3 Pillar Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
+      <div
+        role="region"
+        aria-label="Technology stack cards"
+        tabIndex={0}
+        className="flex w-full snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-400 lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0"
+      >
         {techCategories.map((cat, idx) => (
           <div
             key={idx}
-            className="rounded-3xl bg-[#140C29]/80 backdrop-blur-md border border-purple-500/20 p-7 flex flex-col justify-between group hover:border-purple-400/50 hover:shadow-[0_15px_30px_rgba(168,85,247,0.15)] transition-all duration-300 hover:-translate-y-1"
+            className="w-[85%] max-w-sm shrink-0 snap-start rounded-3xl bg-[#140C29]/80 backdrop-blur-md border border-purple-500/20 p-7 flex flex-col justify-between group hover:border-purple-400/50 hover:shadow-[0_15px_30px_rgba(168,85,247,0.15)] transition-all duration-300 hover:-translate-y-1 lg:w-auto lg:max-w-none"
           >
             <div className="space-y-6">
               

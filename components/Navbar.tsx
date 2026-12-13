@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,7 +12,9 @@ export default function Navbar() {
       <nav className="flex items-center justify-between gap-6 px-6 py-3 rounded-full bg-[#140C29]/80 backdrop-blur-xl border border-purple-500/20 shadow-[0_10px_30px_rgba(0,0,0,0.5)] max-w-4xl w-full transition-all duration-300">
         
         {/* Brand Logo */}
+
         <Link href="#home" className="flex items-center gap-2 font-bold text-lg text-white hover:opacity-90 transition">
+          <Image src="/NRlogo.jpg" alt="" width={30} height={30} className="rounded-full object-cover" />
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-indigo-300 tracking-wide font-extrabold">
             NewRaven
           </span>
